@@ -1,0 +1,66 @@
+name: CS-07 APK
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 20 * * *'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/packages.yml', 'ci/**']
+permissions:
+  contents: read
+concurrency:
+  group: cs07-apk
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 130
+    outputs:
+      changed: ${{ steps.build.outputs.changed }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            ci
+            state
+      - name: Prepare SDK dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends build-essential clang flex bison gawk gettext file libncurses-dev libssl-dev zlib1g-dev python3-setuptools rsync unzip zstd swig libelf-dev
+      - id: build
+        name: Check upstream and build packages
+        env:
+          FORCE: ${{ github.event_name != 'schedule' }}
+        run: bash ci/build.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.build.outputs.changed == 'yes'
+        with:
+          name: cs07
+          path: out/
+          if-no-files-found: error
+          retention-days: 3
+  publish:
+    needs: build
+    if: needs.build.outputs.changed == 'yes' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: cs07
+          path: incoming
+      - name: Verify and publish to main
+        run: |
+          set -euo pipefail
+          python3 ci/publish.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- packages state
+          git diff --cached --quiet && exit 0
+          git commit -m "Update CS-07 APK packages (${{ github.run_number }})"
+          git push origin HEAD:main

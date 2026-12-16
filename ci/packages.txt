@@ -1,0 +1,14 @@
+vantage luci-theme-vantage
+vantage luci-app-vantage
+vantage luci-app-vantage-aps
+vantage luci-app-vantage-tailscale
+vantage luci-app-vantage-traffic
+luci luci-theme-argon
+luci luci-theme-bootstrap
+luci luci-theme-footstrap
+luci luci-app-qbittorrent
+luci luci-app-adguardhome
+luci luci-app-ddns-go
+luci luci-app-sqm
+clashoo luci-app-clashoo
+mosdns luci-app-mosdns
