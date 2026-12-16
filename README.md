@@ -6,7 +6,7 @@
 
 包含 Vantage 系列、Argon、Bootstrap、Footstrap、Clashoo、MosDNS、AdGuard Home、DDNS-Go、SQM 和 qBittorrent 的 LuCI 界面及可用的简体中文翻译。管理界面需要对应后端，安装前请核对本机依赖。这里不提供内核或 NSS 模块。
 
-流量统计提供 nlbwmon 后端、LuCI 页面、Chart.js 依赖和中文翻译。请先确认本机已加载和当前内核匹配的 nf_conntrack_netlink，并启用连接跟踪计数。
+流量统计提供 nlbwmon 后端、LuCI 页面、Chart.js 依赖和中文翻译。原生包使用 [CS-07 的 libubox 构建配方](https://github.com/pengyuw96/immortalwrt-jdcloud-cs-07/blob/e4c16c8c787efb2fa81a46d8c510949e80204dd4/package/libs/libubox/Makefile)。发布前校验 aarch64_cortex-a53、libubox20261127、libnl-tiny1 和 kmod-nf-conntrack-netlink。请确认本机已有这些依赖并启用连接跟踪计数。
 
 本仓库 nlbwmon r3 带有[流量统计补丁](ci/101-account-missing-new.patch)。在 CS-07 上观察到连接有字节计数，但没有相应的新建事件。轮询时若该统计项尚不存在且有流量，就补建一次。已有记录仍按字节增量累加。未收到新建事件时，连接数仅作参考。
 

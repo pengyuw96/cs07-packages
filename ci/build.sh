@@ -47,6 +47,10 @@ base_rev=${runbase##*^}
 git init -q feeds/base
 git -C feeds/base fetch -q --depth=1 https://github.com/immortalwrt/immortalwrt.git "$base_rev"
 git -C feeds/base checkout -q --detach FETCH_HEAD
+# Build the real CS-07 library, including headers, from the firmware recipe.
+get 'https://raw.githubusercontent.com/pengyuw96/immortalwrt-jdcloud-cs-07/e4c16c8c787efb2fa81a46d8c510949e80204dd4/package/libs/libubox/Makefile' "$work/libubox.mk"
+test "$(git hash-object "$work/libubox.mk")" = 7dbd5769882d0b58a9778a1831a374cabc0f90e5
+cp "$work/libubox.mk" feeds/base/package/libs/libubox/Makefile
 while read -r name repo rev; do
   echo "Fetching $repo at $rev"
   url=https://github.com/$repo.git
@@ -104,6 +108,12 @@ while read -r feed pkg; do
   find bin/packages -type f -name "$pkg-[0-9]*.apk" -print -quit | grep .
 done < "$root/ci/packages.txt"
 find bin/packages -type f \( -name 'luci-app-*.apk' -o -name 'luci-theme-*.apk' -o -name 'luci-i18n-*-zh-cn-*.apk' -o -name 'nlbwmon-[0-9]*.apk' -o -name 'luci-lib-chartjs-*.apk' \) -exec cp -t "$out/" {} +
+staging_dir/host/bin/apk adbdump --allow-untrusted "$out"/nlbwmon-*.apk > "$work/nlbwmon.meta"
+head -22 "$work/nlbwmon.meta"
+grep -qx '  arch: aarch64_cortex-a53' "$work/nlbwmon.meta"
+for dep in libubox20261127 libnl-tiny1 kmod-nf-conntrack-netlink; do
+  grep -qx "    - $dep" "$work/nlbwmon.meta"
+done
 cd "$out"
 sha256sum *.apk > SHA256SUMS
 cat SHA256SUMS
