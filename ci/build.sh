@@ -38,7 +38,15 @@ mkdir sdk
 tar --zstd -xf "$sdk" -C sdk --strip-components=1
 cd sdk
 mkdir -p feeds
-: > feeds.conf
+grep -E '^src-git .*base ' feeds.conf.default > feeds.conf
+cat feeds.conf
+runbase=$(awk 'NR==1{print $NF}' feeds.conf)
+[[ $runbase == *^* ]] || { echo "SDK base is not pinned"; exit 1; }
+base_rev=${runbase##*^}
+[[ $base_rev =~ ^[0-9a-f]{40}$ ]]
+git init -q feeds/base
+git -C feeds/base fetch -q --depth=1 https://github.com/immortalwrt/immortalwrt.git "$base_rev"
+git -C feeds/base checkout -q --detach FETCH_HEAD
 while read -r name repo rev; do
   echo "Fetching $repo at $rev"
   url=https://github.com/$repo.git
@@ -49,7 +57,7 @@ while read -r name repo rev; do
 done < "$out/sources.txt"
 run() {
   echo "+ $*"
-  "$@" > "$work/log" 2>&1 || { tail -100 "$work/log"; exit 1; }
+  "$@" > "$work/log" 2>&1 || { grep -iE 'error:|failed|no such file|not found|\*\*\*' "$work/log" | tail -30 || true; tail -20 "$work/log"; exit 1; }
 }
 run ./scripts/feeds update -i
 run ./scripts/feeds install -p luci luci-base
@@ -60,6 +68,9 @@ done < "$root/ci/packages.txt"
 cat > .config <<'EOF'
 CONFIG_USE_APK=y
 CONFIG_LUCI_LANG_zh_Hans=y
+# CONFIG_LUCI_CSSTIDY is not set
+# CONFIG_LUCI_SRCDIET is not set
+# CONFIG_LUCI_UTMIN is not set
 # CONFIG_ALL is not set
 # CONFIG_ALL_NONSHARED is not set
 # CONFIG_ALL_KMODS is not set
@@ -72,9 +83,9 @@ run make defconfig
 grep -E 'CONFIG_(TARGET_ARCH_PACKAGES|USE_APK|LUCI_LANG_zh_Hans)=' .config
 grep -qx 'CONFIG_TARGET_ARCH_PACKAGES="aarch64_cortex-a53"' .config
 grep -qx 'CONFIG_USE_APK=y' .config
-run make -j3 package/feeds/luci/luci-base/host/compile V=s
+run make -j3 package/feeds/luci/luci-base/host/compile V=s NO_DEPS=1
 while read -r feed pkg; do
-  run make -j3 "package/feeds/$feed/$pkg/compile" V=s
+  run make -j3 "package/feeds/$feed/$pkg/compile" V=s NO_DEPS=1 CONFIG_LUCI_CSSTIDY= CONFIG_LUCI_SRCDIET= CONFIG_LUCI_UTMIN=
   find bin/packages -type f -name "$pkg-[0-9]*.apk" -print -quit | grep .
 done < "$root/ci/packages.txt"
 find bin/packages -type f \( -name 'luci-app-*.apk' -o -name 'luci-theme-*.apk' -o -name 'luci-i18n-*-zh-cn-*.apk' \) -exec cp -t "$out/" {} +
