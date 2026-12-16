@@ -1,0 +1,18 @@
+--- a/nfnetlink.c
++++ b/nfnetlink.c
+@@ -80,8 +80,13 @@ database_insert_immediately(struct record *r)
+ {
+ 	if (r->count != 0)
+ 		database_insert(gdbh, r);
+-	else
+-		database_update(gdbh, r);
++	else if (database_update(gdbh, r) == -ENOENT &&
++	         (r->in_bytes || r->out_bytes)) {
++		/* A dump may precede, or never receive, the NEW event.
++		 * Seed a missing aggregate only once, using the actual delta. */
++		r->count = htobe64(1);
++		database_insert(gdbh, r);
++	}
+ }
+ 
+ static void

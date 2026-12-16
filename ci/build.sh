@@ -55,6 +55,12 @@ while read -r name repo rev; do
   git -C "feeds/$name" checkout -q --detach FETCH_HEAD
   echo "src-git $name $url^$rev" >> feeds.conf
 done < "$out/sources.txt"
+pkgdir=feeds/packages/net/nlbwmon
+test "$(awk -F:= '/^PKG_SOURCE_VERSION:=/{print $2}' "$pkgdir/Makefile")" = 29236be687927b0c81ee6e2642e7caa8787c4ad3
+grep -qx 'PKG_RELEASE:=2' "$pkgdir/Makefile"
+mkdir -p "$pkgdir/patches"
+cp "$root/ci/101-account-missing-new.patch" "$pkgdir/patches/"
+sed -i 's/^PKG_RELEASE:=2$/PKG_RELEASE:=3/' "$pkgdir/Makefile"
 run() {
   echo "+ $*"
   "$@" > "$work/log" 2>&1 || { grep -iE 'error:|failed|no such file|not found|\*\*\*' "$work/log" | tail -30 || true; tail -20 "$work/log"; exit 1; }
@@ -88,7 +94,12 @@ while read -r feed pkg; do
   if [[ $pkg == luci-* ]]; then
     run make -j3 "package/feeds/$feed/$pkg/compile" V=s NO_DEPS=1 CONFIG_LUCI_CSSTIDY= CONFIG_LUCI_SRCDIET= CONFIG_LUCI_UTMIN=
   else
-    run make -j3 "package/feeds/$feed/$pkg/compile" V=s
+    # The target router already supplies kmod-nf-conntrack-netlink.
+    # Build the user-space headers and libraries, not the SDK kernel.
+    for lib in libubox libnl-tiny zlib; do
+      run make -j3 "package/feeds/base/$lib/compile" V=s
+    done
+    run make -j3 "package/feeds/$feed/$pkg/compile" V=s NO_DEPS=1
   fi
   find bin/packages -type f -name "$pkg-[0-9]*.apk" -print -quit | grep .
 done < "$root/ci/packages.txt"
