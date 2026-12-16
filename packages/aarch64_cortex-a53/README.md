@@ -1,6 +1,6 @@
 # CS-07 · aarch64_cortex-a53
 
-30 个 APK · [SHA256SUMS](SHA256SUMS) · [构建记录](https://github.com/pengyuw96/cs07-packages/actions/runs/49706097972)
+30 个 APK · [SHA256SUMS](SHA256SUMS) · [构建记录](https://github.com/pengyuw96/cs07-packages/actions/runs/49706932854)
 
 | 下载 | 大小 |
 | --- | ---: |
