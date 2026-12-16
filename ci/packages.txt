@@ -10,5 +10,8 @@ luci luci-app-qbittorrent
 luci luci-app-adguardhome
 luci luci-app-ddns-go
 luci luci-app-sqm
+luci luci-app-nlbwmon
+luci luci-lib-chartjs
+packages nlbwmon
 clashoo luci-app-clashoo
 mosdns luci-app-mosdns

@@ -85,10 +85,14 @@ grep -qx 'CONFIG_TARGET_ARCH_PACKAGES="aarch64_cortex-a53"' .config
 grep -qx 'CONFIG_USE_APK=y' .config
 run make -j3 package/feeds/luci/luci-base/host/compile V=s NO_DEPS=1
 while read -r feed pkg; do
-  run make -j3 "package/feeds/$feed/$pkg/compile" V=s NO_DEPS=1 CONFIG_LUCI_CSSTIDY= CONFIG_LUCI_SRCDIET= CONFIG_LUCI_UTMIN=
+  if [[ $pkg == luci-* ]]; then
+    run make -j3 "package/feeds/$feed/$pkg/compile" V=s NO_DEPS=1 CONFIG_LUCI_CSSTIDY= CONFIG_LUCI_SRCDIET= CONFIG_LUCI_UTMIN=
+  else
+    run make -j3 "package/feeds/$feed/$pkg/compile" V=s
+  fi
   find bin/packages -type f -name "$pkg-[0-9]*.apk" -print -quit | grep .
 done < "$root/ci/packages.txt"
-find bin/packages -type f \( -name 'luci-app-*.apk' -o -name 'luci-theme-*.apk' -o -name 'luci-i18n-*-zh-cn-*.apk' \) -exec cp -t "$out/" {} +
+find bin/packages -type f \( -name 'luci-app-*.apk' -o -name 'luci-theme-*.apk' -o -name 'luci-i18n-*-zh-cn-*.apk' -o -name 'nlbwmon-[0-9]*.apk' -o -name 'luci-lib-chartjs-*.apk' \) -exec cp -t "$out/" {} +
 cd "$out"
 sha256sum *.apk > SHA256SUMS
 cat SHA256SUMS
