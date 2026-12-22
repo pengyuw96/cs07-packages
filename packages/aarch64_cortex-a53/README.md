@@ -1,6 +1,6 @@
 # CS-07 · aarch64_cortex-a53
 
-30 个 APK · [SHA256SUMS](SHA256SUMS) · [构建记录](https://github.com/pengyuw96/cs07-packages/actions/runs/50696380551)
+30 个 APK · [SHA256SUMS](SHA256SUMS) · [构建记录](https://github.com/pengyuw96/cs07-packages/actions/runs/50952240899)
 
 | 下载 | 大小 |
 | --- | ---: |
@@ -11,7 +11,7 @@
 | [luci-app-nlbwmon-26.349.10252~5ee584a.apk](https://raw.githubusercontent.com/pengyuw96/cs07-packages/main/packages/aarch64_cortex-a53/luci-app-nlbwmon-26.349.10252~5ee584a.apk) | 11.9 KiB |
 | [luci-app-qbittorrent-26.349.10252~5ee584a.apk](https://raw.githubusercontent.com/pengyuw96/cs07-packages/main/packages/aarch64_cortex-a53/luci-app-qbittorrent-26.349.10252~5ee584a.apk) | 3.0 KiB |
 | [luci-app-sqm-26.349.10252~5ee584a.apk](https://raw.githubusercontent.com/pengyuw96/cs07-packages/main/packages/aarch64_cortex-a53/luci-app-sqm-26.349.10252~5ee584a.apk) | 4.1 KiB |
-| [luci-app-vantage-1.4.1-r1.apk](https://raw.githubusercontent.com/pengyuw96/cs07-packages/main/packages/aarch64_cortex-a53/luci-app-vantage-1.4.1-r1.apk) | 199.0 KiB |
+| [luci-app-vantage-1.4.1-r1.apk](https://raw.githubusercontent.com/pengyuw96/cs07-packages/main/packages/aarch64_cortex-a53/luci-app-vantage-1.4.1-r1.apk) | 200.4 KiB |
 | [luci-app-vantage-aps-1.4.1-r1.apk](https://raw.githubusercontent.com/pengyuw96/cs07-packages/main/packages/aarch64_cortex-a53/luci-app-vantage-aps-1.4.1-r1.apk) | 39.0 KiB |
 | [luci-app-vantage-tailscale-1.4.1-r1.apk](https://raw.githubusercontent.com/pengyuw96/cs07-packages/main/packages/aarch64_cortex-a53/luci-app-vantage-tailscale-1.4.1-r1.apk) | 7.1 KiB |
 | [luci-app-vantage-traffic-1.4.1-r1.apk](https://raw.githubusercontent.com/pengyuw96/cs07-packages/main/packages/aarch64_cortex-a53/luci-app-vantage-traffic-1.4.1-r1.apk) | 10.6 KiB |
@@ -32,5 +32,5 @@
 | [luci-theme-argon-3.2.0-r20261124.apk](https://raw.githubusercontent.com/pengyuw96/cs07-packages/main/packages/aarch64_cortex-a53/luci-theme-argon-3.2.0-r20261124.apk) | 285.8 KiB |
 | [luci-theme-bootstrap-26.349.10252~5ee584a.apk](https://raw.githubusercontent.com/pengyuw96/cs07-packages/main/packages/aarch64_cortex-a53/luci-theme-bootstrap-26.349.10252~5ee584a.apk) | 21.4 KiB |
 | [luci-theme-footstrap-26.349.10252~5ee584a.apk](https://raw.githubusercontent.com/pengyuw96/cs07-packages/main/packages/aarch64_cortex-a53/luci-theme-footstrap-26.349.10252~5ee584a.apk) | 88.3 KiB |
-| [luci-theme-vantage-1.4.1-r1.apk](https://raw.githubusercontent.com/pengyuw96/cs07-packages/main/packages/aarch64_cortex-a53/luci-theme-vantage-1.4.1-r1.apk) | 172.2 KiB |
+| [luci-theme-vantage-1.4.1-r1.apk](https://raw.githubusercontent.com/pengyuw96/cs07-packages/main/packages/aarch64_cortex-a53/luci-theme-vantage-1.4.1-r1.apk) | 172.4 KiB |
 | [nlbwmon-2025.06.02~29236be6-r3.apk](https://raw.githubusercontent.com/pengyuw96/cs07-packages/main/packages/aarch64_cortex-a53/nlbwmon-2025.06.02~29236be6-r3.apk) | 21.2 KiB |
