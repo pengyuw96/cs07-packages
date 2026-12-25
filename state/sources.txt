@@ -1,5 +1,5 @@
 packages immortalwrt/packages 2ae29a3b91592a597af54299b48e99dd47d888fd
-luci immortalwrt/luci 6527a602bfe67052afd009566d5d27ecef7eead2
+luci immortalwrt/luci d350e7c51abb1a82488bc9c90ba65e4c5604e8b9
 vantage anothaDev/luci-theme-vantage ddccdf3108eebf44edc9e320734b8a24f5a98160
 clashoo kenzok8/openwrt-clashoo 56127661908b82aefe22882edb726c745e5d2b84
 mosdns sbwml/luci-app-mosdns a8a6caffe04167dbb17407a63463eb4ce7243873
